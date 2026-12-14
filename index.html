@@ -8,178 +8,331 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <style>
 :root{--bg:#f4f5fb;--card:#fff;--ink:#171a2b;--mut:#646a82;--line:#e4e6f0;--acc:#5b4ce6;--on:#fff;--r0:#c9ccda;--r1:#e5484d;--r2:#f08c3a;--r3:#e0b12f;--r4:#72b354;--r5:#1f9d78;--sh:0 1px 2px #1a1c3010,0 8px 24px #1a1c300d}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1018;--card:#181b27;--ink:#eceefb;--mut:#979db8;--line:#2a2e40;--acc:#9a8cff;--on:#0e1018;--r0:#454a60;--sh:none}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif}
-.app{max-width:900px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 110px}
-h1{font-size:1.6rem;margin:4px 0 14px;letter-spacing:-.02em}h2{font-size:1.05rem;margin:22px 0 8px}
-button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.app{max-width:960px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 120px}
+h1{font-size:1.6rem;margin:4px 0 14px;letter-spacing:-.02em}h2{font-size:1.15rem;margin:0}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
 button{cursor:pointer;font-weight:600}button:hover{border-color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
-input[type=text],textarea{width:100%;margin:4px 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-bottom:12px;overflow-x:auto}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.grid .card{margin:0}
+.main{background:var(--acc);border-color:var(--acc);color:var(--on)}.danger{color:var(--r1)}
+input[type=text],input[type=password],input[type=url],textarea{width:100%}textarea{resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin:10px 0 26px}.grid .card{margin:0}
 .mut{color:var(--mut);font-size:.9rem}
 .hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;flex:1;min-width:220px}.stats b{display:block;font-size:1.6rem}
-.pie{width:180px;height:180px;flex:none}.pie text{fill:var(--ink)}
+.pie{width:170px;height:170px;flex:none}.pie.sm{width:72px;height:72px}.pie text{fill:var(--ink)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;width:100%}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-.bar{display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--r0);margin:10px 0}
-.face{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:1.25rem}
-.face.q{font-size:1.5rem;font-weight:600}
-img{max-width:100%;max-height:320px;margin:10px auto;display:block;border-radius:12px}
+.face{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:1.25rem;overflow-x:auto;gap:10px}
+.face>*{max-width:100%}.face.q{font-size:1.45rem;font-weight:600}
+pre{text-align:left;background:var(--bg);border-radius:10px;padding:10px;overflow:auto;font-size:.9rem;margin:0}a{color:var(--acc);overflow-wrap:anywhere}
+img{max-width:100%;max-height:300px;border-radius:12px;display:block;margin:auto}
 .rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rate button{border:0;color:#14151f;padding:12px 0;font-size:1.3rem}.rate small{display:block;font-size:.7rem;font-weight:500}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 8px 30px #0003}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.sides{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.block{position:relative;padding-right:34px}.block>.x{position:absolute;right:0;top:0;border:0;padding:4px 8px;color:var(--mut)}
+math-field{display:block;width:100%;font-size:1.3rem;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.add{align-self:flex-start;border-style:dashed}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:22px;width:min(460px,94vw)}dialog::backdrop{background:#0008}
+dialog .choice{display:block;width:100%;text-align:left;margin:8px 0;padding:14px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 8px 30px #0003;z-index:5}
 nav button{border:0;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="app"><main id="m">Loading…</main></div>
-<nav><button id="hb">Home</button><button id="ab">+ Add</button><button id="sb">Settings</button></nav>
+<nav><button id="hb">Home</button><button id="nb">+ New deck</button><button id="sb">Settings</button></nav>
+<dialog id="dlg"></dialog>
 <script>
-const SEED=[{"id": "f0", "deck": "Formulas", "front": "Arithmetic - general term", "back": "$$x_t=x_1+(t-1)v$$"}, {"id": "f1", "deck": "Formulas", "front": "Arithmetic - sum", "back": "$$S_n=\\frac{n}{2}(x_1+x_n)$$"}, {"id": "f2", "deck": "Formulas", "front": "Geometric - general term", "back": "$$x_t=x_0\\,r^t$$"}, {"id": "f3", "deck": "Formulas", "front": "Geometric - sum", "back": "$$x_0+\\dots+x_n=x_0\\,\\frac{1-r^{n+1}}{1-r}$$"}, {"id": "f4", "deck": "Formulas", "front": "Future value and present value", "back": "$$FV=PV\\,(1+i)^n \\qquad PV=\\frac{FV}{(1+i)^n}$$"}, {"id": "f5", "deck": "Formulas", "front": "Interest rate from future value", "back": "$$i=100\\left(\\left(\\frac{FV}{B}\\right)^{1/n}-1\\right)$$"}, {"id": "f6", "deck": "Formulas", "front": "Doubling time", "back": "$$t=\\frac{\\ln 2}{\\ln r}$$"}, {"id": "f7", "deck": "Formulas", "front": "Annuity payment", "back": "$$a=K\\,\\frac{r^m(r-1)}{r^m-1}$$"}, {"id": "f8", "deck": "Formulas", "front": "Linear mortgage - total interest", "back": "$$\\frac{m}{2}\\,(I_1+I_m)$$"}, {"id": "f9", "deck": "Formulas", "front": "Quadratic formula", "back": "$$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$$"}, {"id": "f10", "deck": "Formulas", "front": "Power rules", "back": "$$x^px^q=x^{p+q} \\qquad \\frac{x^p}{x^q}=x^{p-q} \\qquad (x^p)^q=x^{pq}$$"}, {"id": "f11", "deck": "Formulas", "front": "Log rules", "back": "$$\\log(xy)=\\log x+\\log y \\quad \\log\\frac{x}{y}=\\log x-\\log y \\quad \\log x^y=y\\log x$$"}, {"id": "f12", "deck": "Formulas", "front": "Derivative of x to the power k", "back": "$$(x^k)'=kx^{k-1}$$"}, {"id": "f13", "deck": "Formulas", "front": "Derivative of exponentials", "back": "$$(e^x)'=e^x \\qquad (a^x)'=a^x\\ln a$$"}, {"id": "f14", "deck": "Formulas", "front": "Derivative of logarithms", "back": "$$(\\ln x)'=\\frac{1}{x} \\qquad ({}^{a}\\!\\log x)'=\\frac{1}{x\\ln a}$$"}, {"id": "f15", "deck": "Formulas", "front": "Product rule", "back": "$$(uv)'=u'v+uv'$$"}, {"id": "f16", "deck": "Formulas", "front": "Quotient rule", "back": "$$\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$$"}, {"id": "f17", "deck": "Formulas", "front": "Chain rule", "back": "$$\\big(u(v(x))\\big)'=u'(v(x))\\cdot v'(x)$$"}, {"id": "f18", "deck": "Formulas", "front": "Tangent line", "back": "$$y=y'(c)\\,(x-c)+y(c)$$"}, {"id": "f19", "deck": "Formulas", "front": "Cobb-Douglas function", "back": "$$z=k\\,x^{\\alpha}y^{\\beta}$$"}, {"id": "f20", "deck": "Formulas", "front": "Tangent slope to a level curve", "back": "$$-\\frac{z'_x}{z'_y}$$"}, {"id": "f21", "deck": "Formulas", "front": "EOQ - total cost", "back": "$$TC(q)=\\frac{cd}{q}+\\frac{hq}{2}$$"}, {"id": "f22", "deck": "Formulas", "front": "EOQ - optimal order quantity", "back": "$$q^*=\\sqrt{\\frac{2cd}{h}}$$"}, {"id": "f23", "deck": "Formulas", "front": "Second order condition - one variable", "back": "$$y''(c)>0:\\ \\text{minimum} \\qquad y''(c)<0:\\ \\text{maximum}$$"}, {"id": "f24", "deck": "Formulas", "front": "Criterion function", "back": "$$C=z''_{xx}\\,z''_{yy}-\\big(z''_{xy}\\big)^2$$"}, {"id": "f25", "deck": "Formulas", "front": "Duality Theorem", "back": "$$\\max z=\\min w$$"}, {"id": "f26", "deck": "Formulas", "front": "Shadow price effect", "back": "$$\\Delta z\\approx y_i^*\\,\\Delta b_i$$"}, {"id": "d0-0", "deck": "1. Sequences and finance", "front": "Sequence", "back": "An ordered list of numbers x<sub>t<\/sub>, numbered by an index t."}, {"id": "d0-1", "deck": "1. Sequences and finance", "front": "Arithmetic sequence", "back": "A sequence where the difference between two successive terms is constant."}, {"id": "d0-2", "deck": "1. Sequences and finance", "front": "Difference (v)", "back": "The constant amount added at each step of an arithmetic sequence."}, {"id": "d0-3", "deck": "1. Sequences and finance", "front": "Geometric sequence", "back": "A sequence where the ratio between two successive terms is constant."}, {"id": "d0-4", "deck": "1. Sequences and finance", "front": "Geometric ratio (r)", "back": "The constant factor you multiply by at each step of a geometric sequence."}, {"id": "d0-5", "deck": "1. Sequences and finance", "front": "Future value", "back": "What an amount of money today will be worth at a later moment, including interest."}, {"id": "d0-6", "deck": "1. Sequences and finance", "front": "Present value", "back": "The amount you need today to have a given amount at a later moment."}, {"id": "d0-7", "deck": "1. Sequences and finance", "front": "Redemption", "back": "The part of a payment that pays back the loan itself (reduces the debt)."}, {"id": "d0-8", "deck": "1. Sequences and finance", "front": "Interest", "back": "The price of borrowing: the interest rate times the remaining debt."}, {"id": "d0-9", "deck": "1. Sequences and finance", "front": "Linear mortgage", "back": "A loan with the same redemption every period."}, {"id": "d0-10", "deck": "1. Sequences and finance", "front": "Annuity mortgage", "back": "A loan with the same total payment (redemption plus interest) every period."}, {"id": "d0-11", "deck": "1. Sequences and finance", "front": "Doubling time", "back": "The time needed for an amount to become twice as large."}, {"id": "d1-0", "deck": "2. Functions of one variable", "front": "Function", "back": "A prescription that calculates one number, the function value, for every feasible value of the variable."}, {"id": "d1-1", "deck": "2. Functions of one variable", "front": "Domain", "back": "The set of all feasible input values."}, {"id": "d1-2", "deck": "2. Functions of one variable", "front": "Range", "back": "The set of all possible function values."}, {"id": "d1-3", "deck": "2. Functions of one variable", "front": "Graph", "back": "All points (x, y(x)) in the coordinate system."}, {"id": "d1-4", "deck": "2. Functions of one variable", "front": "Zero of a function", "back": "A solution of the equation y(x) = 0."}, {"id": "d1-5", "deck": "2. Functions of one variable", "front": "Intersection point", "back": "A point (a, b) that lies on the graphs of both functions."}, {"id": "d1-6", "deck": "2. Functions of one variable", "front": "Break-even point", "back": "The quantity where revenue equals cost."}, {"id": "d1-7", "deck": "2. Functions of one variable", "front": "Discriminant", "back": "D = b² − 4ac; it decides the number of zeros of a quadratic function."}, {"id": "d1-8", "deck": "2. Functions of one variable", "front": "Parabola", "back": "The graph of a quadratic function."}, {"id": "d1-9", "deck": "2. Functions of one variable", "front": "Degree", "back": "The exponent k in the integer power function x<sup>k<\/sup>."}, {"id": "d1-10", "deck": "2. Functions of one variable", "front": "Base", "back": "The number a in a<sup>x<\/sup> or <sup>a<\/sup>log x (a > 0, a ≠ 1)."}, {"id": "d1-11", "deck": "2. Functions of one variable", "front": "Euler's number e", "back": "The constant e ≈ 2.72, base of the natural exponential function."}, {"id": "d1-12", "deck": "2. Functions of one variable", "front": "Natural logarithm ln", "back": "The logarithm with base e: ln x = y means e<sup>y<\/sup> = x."}, {"id": "d2-0", "deck": "3. Derivatives", "front": "Difference quotient", "back": "[y(x + Δx) − y(x)] / Δx: the average change of y per unit of x."}, {"id": "d2-1", "deck": "3. Derivatives", "front": "Derivative", "back": "The number the difference quotient gets closer and closer to when Δx goes to 0."}, {"id": "d2-2", "deck": "3. Derivatives", "front": "Tangent line", "back": "The line that touches the graph in a point; its slope equals the derivative there."}, {"id": "d2-3", "deck": "3. Derivatives", "front": "Composite function", "back": "A function built from two functions: y(x) = u(v(x))."}, {"id": "d2-4", "deck": "3. Derivatives", "front": "Second-order derivative", "back": "The derivative of the derivative, y″(x)."}, {"id": "d2-5", "deck": "3. Derivatives", "front": "Speed of innovation", "back": "The derivative of the market share of innovators with respect to time."}, {"id": "d3-0", "deck": "4. Functions of two variables", "front": "Function of two variables", "back": "A prescription that calculates a number for every feasible combination of x and y."}, {"id": "d3-1", "deck": "4. Functions of two variables", "front": "Level curve", "back": "The curve of all points (x, y) with z(x, y) = k."}, {"id": "d3-2", "deck": "4. Functions of two variables", "front": "Isoquant", "back": "A level curve of a production function: input combinations giving the same output."}, {"id": "d3-3", "deck": "4. Functions of two variables", "front": "Utility function", "back": "A function giving the satisfaction a consumer gets from a bundle of goods."}, {"id": "d3-4", "deck": "4. Functions of two variables", "front": "Indifference curve", "back": "A level curve of a utility function: bundles the consumer values equally."}, {"id": "d3-5", "deck": "4. Functions of two variables", "front": "Cobb-Douglas function", "back": "A function of the form k·x<sup>α<\/sup>y<sup>β<\/sup>, often with α + β = 1."}, {"id": "d3-6", "deck": "4. Functions of two variables", "front": "Minimum function", "back": "z = min{ax, by}: the smaller of the two expressions."}, {"id": "d3-7", "deck": "4. Functions of two variables", "front": "Partial derivative", "back": "The derivative with respect to one variable while the other is held constant."}, {"id": "d4-0", "deck": "5. Optimization, one variable", "front": "Increasing function", "back": "y(x + Δx) > y(x) for every Δx > 0 in the interval."}, {"id": "d4-1", "deck": "5. Optimization, one variable", "front": "Decreasing function", "back": "y(x + Δx) < y(x) for every Δx > 0 in the interval."}, {"id": "d4-2", "deck": "5. Optimization, one variable", "front": "Monotonic", "back": "Either increasing or decreasing on the interval."}, {"id": "d4-3", "deck": "5. Optimization, one variable", "front": "Local minimum", "back": "A value that is the lowest in the neighbourhood of the point."}, {"id": "d4-4", "deck": "5. Optimization, one variable", "front": "Global maximum", "back": "The highest value on the full domain."}, {"id": "d4-5", "deck": "5. Optimization, one variable", "front": "Boundary extremum", "back": "An extremum on the boundary of the domain."}, {"id": "d4-6", "deck": "5. Optimization, one variable", "front": "Interior extremum", "back": "An extremum that is not on the boundary."}, {"id": "d4-7", "deck": "5. Optimization, one variable", "front": "Stationary point", "back": "A point c with y′(c) = 0."}, {"id": "d4-8", "deck": "5. Optimization, one variable", "front": "Saddle point (one variable)", "back": "A stationary point that is not an extremum location."}, {"id": "d4-9", "deck": "5. Optimization, one variable", "front": "Sign survey", "back": "An overview of where y′ is positive, zero or negative."}, {"id": "d4-10", "deck": "5. Optimization, one variable", "front": "Holding costs", "back": "The cost of keeping one unit in stock for a year (h)."}, {"id": "d4-11", "deck": "5. Optimization, one variable", "front": "Order costs", "back": "The fixed cost of placing one order (c)."}, {"id": "d4-12", "deck": "5. Optimization, one variable", "front": "Economic order quantity", "back": "The order size that minimises total order plus holding costs."}, {"id": "d5-0", "deck": "6. Two variables and constraints", "front": "Second-order condition", "back": "Using y″ (or C and z″<sub>xx<\/sub>) to classify a stationary point."}, {"id": "d5-1", "deck": "6. Two variables and constraints", "front": "Stationary point (two variables)", "back": "A point where z′<sub>x<\/sub> = 0 and z′<sub>y<\/sub> = 0."}, {"id": "d5-2", "deck": "6. Two variables and constraints", "front": "Criterion function", "back": "C(x, y) = z″<sub>xx<\/sub>z″<sub>yy<\/sub> − (z″<sub>xy<\/sub>)²."}, {"id": "d5-3", "deck": "6. Two variables and constraints", "front": "Saddle point (two variables)", "back": "A stationary point with C < 0: up in one direction, down in another."}, {"id": "d5-4", "deck": "6. Two variables and constraints", "front": "Objective function", "back": "The function you want to maximise or minimise."}, {"id": "d5-5", "deck": "6. Two variables and constraints", "front": "Constraint", "back": "A condition the variables must satisfy."}, {"id": "d5-6", "deck": "6. Two variables and constraints", "front": "Feasible point", "back": "A point in the domain that satisfies the constraint."}, {"id": "d5-7", "deck": "6. Two variables and constraints", "front": "Substitution method", "back": "Solving the constraint for one variable and inserting it into the objective."}, {"id": "d6-0", "deck": "7. Linear programming", "front": "Linear programming problem", "back": "Optimising a linear objective function subject to linear inequality constraints and sign restrictions."}, {"id": "d6-1", "deck": "7. Linear programming", "front": "Decision variable", "back": "A quantity you get to choose."}, {"id": "d6-2", "deck": "7. Linear programming", "front": "Sign restriction", "back": "The condition that a variable is not negative."}, {"id": "d6-3", "deck": "7. Linear programming", "front": "Feasible region", "back": "All points satisfying the constraints and sign restrictions."}, {"id": "d6-4", "deck": "7. Linear programming", "front": "Corner point", "back": "A vertex of the feasible region, where boundary lines meet."}, {"id": "d6-5", "deck": "7. Linear programming", "front": "Optimal solution", "back": "A feasible point with the best objective value."}, {"id": "d6-6", "deck": "7. Linear programming", "front": "Optimal value", "back": "The value of the objective function in the optimal solution."}, {"id": "d6-7", "deck": "7. Linear programming", "front": "Iso-profit (iso-cost) line", "back": "A line of points with the same objective value."}, {"id": "d6-8", "deck": "7. Linear programming", "front": "Primal problem", "back": "The original LP problem."}, {"id": "d6-9", "deck": "7. Linear programming", "front": "Dual problem", "back": "The associated LP problem with one variable per primal constraint."}, {"id": "d6-10", "deck": "7. Linear programming", "front": "Duality Theorem", "back": "If both have an optimal solution, the optimal values of primal and dual are equal."}, {"id": "d6-11", "deck": "7. Linear programming", "front": "Shadow price", "back": "The change in the optimal value when the right-hand side of a constraint increases by one unit."}];
+const SEED=[{"id": "f0", "deck": "1. Sequences and finance", "front": "Arithmetic - general term", "back": "$$x_t=x_1+(t-1)v$$"}, {"id": "f1", "deck": "1. Sequences and finance", "front": "Arithmetic - sum", "back": "$$S_n=\\frac{n}{2}(x_1+x_n)$$"}, {"id": "f2", "deck": "1. Sequences and finance", "front": "Geometric - general term", "back": "$$x_t=x_0\\,r^t$$"}, {"id": "f3", "deck": "1. Sequences and finance", "front": "Geometric - sum", "back": "$$x_0+\\dots+x_n=x_0\\,\\frac{1-r^{n+1}}{1-r}$$"}, {"id": "f4", "deck": "1. Sequences and finance", "front": "Future value and present value", "back": "$$FV=PV\\,(1+i)^n \\qquad PV=\\frac{FV}{(1+i)^n}$$"}, {"id": "f5", "deck": "1. Sequences and finance", "front": "Interest rate from future value", "back": "$$i=100\\left(\\left(\\frac{FV}{B}\\right)^{1/n}-1\\right)$$"}, {"id": "f6", "deck": "1. Sequences and finance", "front": "Doubling time", "back": "$$t=\\frac{\\ln 2}{\\ln r}$$"}, {"id": "f7", "deck": "1. Sequences and finance", "front": "Annuity payment", "back": "$$a=K\\,\\frac{r^m(r-1)}{r^m-1}$$"}, {"id": "f8", "deck": "1. Sequences and finance", "front": "Linear mortgage - total interest", "back": "$$\\frac{m}{2}\\,(I_1+I_m)$$"}, {"id": "f9", "deck": "2. Functions of one variable", "front": "Quadratic formula", "back": "$$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$$"}, {"id": "f10", "deck": "2. Functions of one variable", "front": "Power rules", "back": "$$x^px^q=x^{p+q} \\qquad \\frac{x^p}{x^q}=x^{p-q} \\qquad (x^p)^q=x^{pq}$$"}, {"id": "f11", "deck": "2. Functions of one variable", "front": "Log rules", "back": "$$\\log(xy)=\\log x+\\log y \\quad \\log\\frac{x}{y}=\\log x-\\log y \\quad \\log x^y=y\\log x$$"}, {"id": "f12", "deck": "3. Derivatives", "front": "Derivative of x to the power k", "back": "$$(x^k)'=kx^{k-1}$$"}, {"id": "f13", "deck": "3. Derivatives", "front": "Derivative of exponentials", "back": "$$(e^x)'=e^x \\qquad (a^x)'=a^x\\ln a$$"}, {"id": "f14", "deck": "3. Derivatives", "front": "Derivative of logarithms", "back": "$$(\\ln x)'=\\frac{1}{x} \\qquad ({}^{a}\\!\\log x)'=\\frac{1}{x\\ln a}$$"}, {"id": "f15", "deck": "3. Derivatives", "front": "Product rule", "back": "$$(uv)'=u'v+uv'$$"}, {"id": "f16", "deck": "3. Derivatives", "front": "Quotient rule", "back": "$$\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$$"}, {"id": "f17", "deck": "3. Derivatives", "front": "Chain rule", "back": "$$\\big(u(v(x))\\big)'=u'(v(x))\\cdot v'(x)$$"}, {"id": "f18", "deck": "3. Derivatives", "front": "Tangent line", "back": "$$y=y'(c)\\,(x-c)+y(c)$$"}, {"id": "f19", "deck": "4. Functions of two variables", "front": "Cobb-Douglas function", "back": "$$z=k\\,x^{\\alpha}y^{\\beta}$$"}, {"id": "f20", "deck": "4. Functions of two variables", "front": "Tangent slope to a level curve", "back": "$$-\\frac{z'_x}{z'_y}$$"}, {"id": "f21", "deck": "5. Optimization, one variable", "front": "EOQ - total cost", "back": "$$TC(q)=\\frac{cd}{q}+\\frac{hq}{2}$$"}, {"id": "f22", "deck": "5. Optimization, one variable", "front": "EOQ - optimal order quantity", "back": "$$q^*=\\sqrt{\\frac{2cd}{h}}$$"}, {"id": "f23", "deck": "6. Two variables and constraints", "front": "Second order condition - one variable", "back": "$$y''(c)>0:\\ \\text{minimum} \\qquad y''(c)<0:\\ \\text{maximum}$$"}, {"id": "f24", "deck": "6. Two variables and constraints", "front": "Criterion function", "back": "$$C=z''_{xx}\\,z''_{yy}-\\big(z''_{xy}\\big)^2$$"}, {"id": "f25", "deck": "7. Linear programming", "front": "Duality Theorem", "back": "$$\\max z=\\min w$$"}, {"id": "f26", "deck": "7. Linear programming", "front": "Shadow price effect", "back": "$$\\Delta z\\approx y_i^*\\,\\Delta b_i$$"}, {"id": "d0-0", "deck": "1. Sequences and finance", "front": "Sequence", "back": "An ordered list of numbers x<sub>t<\/sub>, numbered by an index t."}, {"id": "d0-1", "deck": "1. Sequences and finance", "front": "Arithmetic sequence", "back": "A sequence where the difference between two successive terms is constant."}, {"id": "d0-2", "deck": "1. Sequences and finance", "front": "Difference (v)", "back": "The constant amount added at each step of an arithmetic sequence."}, {"id": "d0-3", "deck": "1. Sequences and finance", "front": "Geometric sequence", "back": "A sequence where the ratio between two successive terms is constant."}, {"id": "d0-4", "deck": "1. Sequences and finance", "front": "Geometric ratio (r)", "back": "The constant factor you multiply by at each step of a geometric sequence."}, {"id": "d0-5", "deck": "1. Sequences and finance", "front": "Future value", "back": "What an amount of money today will be worth at a later moment, including interest."}, {"id": "d0-6", "deck": "1. Sequences and finance", "front": "Present value", "back": "The amount you need today to have a given amount at a later moment."}, {"id": "d0-7", "deck": "1. Sequences and finance", "front": "Redemption", "back": "The part of a payment that pays back the loan itself (reduces the debt)."}, {"id": "d0-8", "deck": "1. Sequences and finance", "front": "Interest", "back": "The price of borrowing: the interest rate times the remaining debt."}, {"id": "d0-9", "deck": "1. Sequences and finance", "front": "Linear mortgage", "back": "A loan with the same redemption every period."}, {"id": "d0-10", "deck": "1. Sequences and finance", "front": "Annuity mortgage", "back": "A loan with the same total payment (redemption plus interest) every period."}, {"id": "d0-11", "deck": "1. Sequences and finance", "front": "Doubling time", "back": "The time needed for an amount to become twice as large."}, {"id": "d1-0", "deck": "2. Functions of one variable", "front": "Function", "back": "A prescription that calculates one number, the function value, for every feasible value of the variable."}, {"id": "d1-1", "deck": "2. Functions of one variable", "front": "Domain", "back": "The set of all feasible input values."}, {"id": "d1-2", "deck": "2. Functions of one variable", "front": "Range", "back": "The set of all possible function values."}, {"id": "d1-3", "deck": "2. Functions of one variable", "front": "Graph", "back": "All points (x, y(x)) in the coordinate system."}, {"id": "d1-4", "deck": "2. Functions of one variable", "front": "Zero of a function", "back": "A solution of the equation y(x) = 0."}, {"id": "d1-5", "deck": "2. Functions of one variable", "front": "Intersection point", "back": "A point (a, b) that lies on the graphs of both functions."}, {"id": "d1-6", "deck": "2. Functions of one variable", "front": "Break-even point", "back": "The quantity where revenue equals cost."}, {"id": "d1-7", "deck": "2. Functions of one variable", "front": "Discriminant", "back": "D = b² − 4ac; it decides the number of zeros of a quadratic function."}, {"id": "d1-8", "deck": "2. Functions of one variable", "front": "Parabola", "back": "The graph of a quadratic function."}, {"id": "d1-9", "deck": "2. Functions of one variable", "front": "Degree", "back": "The exponent k in the integer power function x<sup>k<\/sup>."}, {"id": "d1-10", "deck": "2. Functions of one variable", "front": "Base", "back": "The number a in a<sup>x<\/sup> or <sup>a<\/sup>log x (a > 0, a ≠ 1)."}, {"id": "d1-11", "deck": "2. Functions of one variable", "front": "Euler's number e", "back": "The constant e ≈ 2.72, base of the natural exponential function."}, {"id": "d1-12", "deck": "2. Functions of one variable", "front": "Natural logarithm ln", "back": "The logarithm with base e: ln x = y means e<sup>y<\/sup> = x."}, {"id": "d2-0", "deck": "3. Derivatives", "front": "Difference quotient", "back": "[y(x + Δx) − y(x)] / Δx: the average change of y per unit of x."}, {"id": "d2-1", "deck": "3. Derivatives", "front": "Derivative", "back": "The number the difference quotient gets closer and closer to when Δx goes to 0."}, {"id": "d2-2", "deck": "3. Derivatives", "front": "Tangent line", "back": "The line that touches the graph in a point; its slope equals the derivative there."}, {"id": "d2-3", "deck": "3. Derivatives", "front": "Composite function", "back": "A function built from two functions: y(x) = u(v(x))."}, {"id": "d2-4", "deck": "3. Derivatives", "front": "Second-order derivative", "back": "The derivative of the derivative, y″(x)."}, {"id": "d2-5", "deck": "3. Derivatives", "front": "Speed of innovation", "back": "The derivative of the market share of innovators with respect to time."}, {"id": "d3-0", "deck": "4. Functions of two variables", "front": "Function of two variables", "back": "A prescription that calculates a number for every feasible combination of x and y."}, {"id": "d3-1", "deck": "4. Functions of two variables", "front": "Level curve", "back": "The curve of all points (x, y) with z(x, y) = k."}, {"id": "d3-2", "deck": "4. Functions of two variables", "front": "Isoquant", "back": "A level curve of a production function: input combinations giving the same output."}, {"id": "d3-3", "deck": "4. Functions of two variables", "front": "Utility function", "back": "A function giving the satisfaction a consumer gets from a bundle of goods."}, {"id": "d3-4", "deck": "4. Functions of two variables", "front": "Indifference curve", "back": "A level curve of a utility function: bundles the consumer values equally."}, {"id": "d3-5", "deck": "4. Functions of two variables", "front": "Cobb-Douglas function", "back": "A function of the form k·x<sup>α<\/sup>y<sup>β<\/sup>, often with α + β = 1."}, {"id": "d3-6", "deck": "4. Functions of two variables", "front": "Minimum function", "back": "z = min{ax, by}: the smaller of the two expressions."}, {"id": "d3-7", "deck": "4. Functions of two variables", "front": "Partial derivative", "back": "The derivative with respect to one variable while the other is held constant."}, {"id": "d4-0", "deck": "5. Optimization, one variable", "front": "Increasing function", "back": "y(x + Δx) > y(x) for every Δx > 0 in the interval."}, {"id": "d4-1", "deck": "5. Optimization, one variable", "front": "Decreasing function", "back": "y(x + Δx) < y(x) for every Δx > 0 in the interval."}, {"id": "d4-2", "deck": "5. Optimization, one variable", "front": "Monotonic", "back": "Either increasing or decreasing on the interval."}, {"id": "d4-3", "deck": "5. Optimization, one variable", "front": "Local minimum", "back": "A value that is the lowest in the neighbourhood of the point."}, {"id": "d4-4", "deck": "5. Optimization, one variable", "front": "Global maximum", "back": "The highest value on the full domain."}, {"id": "d4-5", "deck": "5. Optimization, one variable", "front": "Boundary extremum", "back": "An extremum on the boundary of the domain."}, {"id": "d4-6", "deck": "5. Optimization, one variable", "front": "Interior extremum", "back": "An extremum that is not on the boundary."}, {"id": "d4-7", "deck": "5. Optimization, one variable", "front": "Stationary point", "back": "A point c with y′(c) = 0."}, {"id": "d4-8", "deck": "5. Optimization, one variable", "front": "Saddle point (one variable)", "back": "A stationary point that is not an extremum location."}, {"id": "d4-9", "deck": "5. Optimization, one variable", "front": "Sign survey", "back": "An overview of where y′ is positive, zero or negative."}, {"id": "d4-10", "deck": "5. Optimization, one variable", "front": "Holding costs", "back": "The cost of keeping one unit in stock for a year (h)."}, {"id": "d4-11", "deck": "5. Optimization, one variable", "front": "Order costs", "back": "The fixed cost of placing one order (c)."}, {"id": "d4-12", "deck": "5. Optimization, one variable", "front": "Economic order quantity", "back": "The order size that minimises total order plus holding costs."}, {"id": "d5-0", "deck": "6. Two variables and constraints", "front": "Second-order condition", "back": "Using y″ (or C and z″<sub>xx<\/sub>) to classify a stationary point."}, {"id": "d5-1", "deck": "6. Two variables and constraints", "front": "Stationary point (two variables)", "back": "A point where z′<sub>x<\/sub> = 0 and z′<sub>y<\/sub> = 0."}, {"id": "d5-2", "deck": "6. Two variables and constraints", "front": "Criterion function", "back": "C(x, y) = z″<sub>xx<\/sub>z″<sub>yy<\/sub> − (z″<sub>xy<\/sub>)²."}, {"id": "d5-3", "deck": "6. Two variables and constraints", "front": "Saddle point (two variables)", "back": "A stationary point with C < 0: up in one direction, down in another."}, {"id": "d5-4", "deck": "6. Two variables and constraints", "front": "Objective function", "back": "The function you want to maximise or minimise."}, {"id": "d5-5", "deck": "6. Two variables and constraints", "front": "Constraint", "back": "A condition the variables must satisfy."}, {"id": "d5-6", "deck": "6. Two variables and constraints", "front": "Feasible point", "back": "A point in the domain that satisfies the constraint."}, {"id": "d5-7", "deck": "6. Two variables and constraints", "front": "Substitution method", "back": "Solving the constraint for one variable and inserting it into the objective."}, {"id": "d6-0", "deck": "7. Linear programming", "front": "Linear programming problem", "back": "Optimising a linear objective function subject to linear inequality constraints and sign restrictions."}, {"id": "d6-1", "deck": "7. Linear programming", "front": "Decision variable", "back": "A quantity you get to choose."}, {"id": "d6-2", "deck": "7. Linear programming", "front": "Sign restriction", "back": "The condition that a variable is not negative."}, {"id": "d6-3", "deck": "7. Linear programming", "front": "Feasible region", "back": "All points satisfying the constraints and sign restrictions."}, {"id": "d6-4", "deck": "7. Linear programming", "front": "Corner point", "back": "A vertex of the feasible region, where boundary lines meet."}, {"id": "d6-5", "deck": "7. Linear programming", "front": "Optimal solution", "back": "A feasible point with the best objective value."}, {"id": "d6-6", "deck": "7. Linear programming", "front": "Optimal value", "back": "The value of the objective function in the optimal solution."}, {"id": "d6-7", "deck": "7. Linear programming", "front": "Iso-profit (iso-cost) line", "back": "A line of points with the same objective value."}, {"id": "d6-8", "deck": "7. Linear programming", "front": "Primal problem", "back": "The original LP problem."}, {"id": "d6-9", "deck": "7. Linear programming", "front": "Dual problem", "back": "The associated LP problem with one variable per primal constraint."}, {"id": "d6-10", "deck": "7. Linear programming", "front": "Duality Theorem", "back": "If both have an optimal solution, the optimal values of primal and dual are equal."}, {"id": "d6-11", "deck": "7. Linear programming", "front": "Shadow price", "back": "The change in the optimal value when the right-hand side of a constraint increases by one unit."}];
 const DAY=864e5,MIN=6e4;
-let cards=[],db=null;
-const $=s=>document.querySelector(s),m=$("#m");
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-// Text is escaped, except <sup> and <sub>
-const show=s=>esc(s).replace(/&lt;(\/?su[bp])&gt;/g,"<$1>").replace(/\n/g,"<br>");
-const math=e=>{if(window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})};
-const safeImg=s=>typeof s=="string"&&s.startsWith("data:image/")?`<img src="${esc(s)}" alt="card image">`:"";
-const store=()=>db.transaction("s","readwrite").objectStore("s");
-function save(){if(db)store().put(cards,"cards")}
-function open_(){return new Promise(res=>{try{const r=indexedDB.open("flashcards",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{db=r.result;const g=store().get("cards");g.onsuccess=()=>res(g.result);g.onerror=()=>res()};r.onerror=()=>res()}catch(e){res()}})}
+const NAMES=["New","Not at all","Barely","Partly","Well","Perfectly"];
+const PACE={cram:{t:"Cram: everything returns within 2 days",k:.5,max:2},normal:{t:"Normal: at most 7 days",k:1,max:7},long:{t:"Long term: up to 60 days",k:1.5,max:60}};
+const CH=["1. Sequences and finance","2. Functions of one variable","3. Derivatives","4. Functions of two variables","5. Optimization, one variable","6. Two variables and constraints","7. Linear programming"];
+const FCH=i=>i<9?0:i<12?1:i<19?2:i<21?3:i<23?4:i<25?5:6;
+const $=s=>document.querySelector(s),m=$("#m"),dlg=$("#dlg");
+let D={v:3,cards:[],decks:[],del:{},days:{},pace:"normal"},db=null,view=["home"],keys={};
 
-// Spaced repetition: rating 1-5 decides when a card comes back (in days), at most 7
-function interval(rating,prev){
-  if(rating===1)return 1*MIN/DAY;
-  if(rating===2)return 10*MIN/DAY;
-  if(rating===3)return Math.min(7,Math.max(1,prev*1.2));
-  if(rating===4)return Math.min(7,Math.max(2,prev*2));
-  return Math.min(7,Math.max(4,prev*3));
+/* ---------- storage ---------- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const idb=(mode,fn)=>new Promise((res,rej)=>{const r=fn(db.transaction("s",mode).objectStore("s"));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open("flashcards",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+let syncT;
+function persist(){if(db)idb("readwrite",s=>s.put(D,"v3")).catch(()=>{})}
+function save(){persist();clearTimeout(syncT);syncT=setTimeout(sync,5000)}
+const toBlocks=(s,img)=>{const out=[];if(s){const q=/^\$\$([\s\S]*)\$\$$/.exec(s.trim());out.push(q?{t:"eq",v:q[1]}:{t:"text",v:s})}if(img)out.push({t:"img",v:img});return out};
+function deckFor(cls,name,u=0){
+  let d=D.decks.find(x=>x.cls===cls&&x.name===name);
+  if(!d){let id="D:"+cls+"|"+name;if(D.decks.some(x=>x.id===id))id+="|"+uid();d={id,cls,name,u};D.decks.push(d)}
+  return d;
+}
+// Turns cards from the earlier versions (front/back text) into the new form
+function convert(old){
+  old.forEach(c=>{
+    const f=/^f(\d+)$/.exec(c.id);let cls=c.subject||"Business Mathematics",name=c.deck;
+    if(f&&name==="Formulas")name=CH[FCH(+f[1])];
+    const deck=deckFor(cls,name);
+    const at=D.cards.findIndex(x=>x.id===c.id);if(at>=0&&(D.cards[at].u||!c.rating))return;if(at>=0)D.cards.splice(at,1);D.cards.push({id:c.id,d:deck.id,f:toBlocks(c.front,c.fimg),b:toBlocks(c.back,c.bimg),rating:c.rating||0,days:c.days||0,due:c.due||0,u:c.rating?1:0});
+  });
+}
+async function load(){
+  db=await openDB();
+  let x=null,old=null,meta=null;
+  if(db)try{x=await idb("readonly",s=>s.get("v3"));if(!x){old=await idb("readonly",s=>s.get("cards"));meta=await idb("readonly",s=>s.get("meta"))}}catch(e){}
+  if(x)D=x;else{convert(old||SEED);if(meta){D.days=meta.days||{};D.pace=meta.pace||"normal"}persist()}
 }
 
-const NAMES=["New","Not at all","Barely","Partly","Well","Perfectly"];
-let meta={days:{},pace:"normal"};
-const PACE={cram:{t:"Cram: everything returns within 2 days",k:.5,max:2},normal:{t:"Normal: at most 7 days",k:1,max:7},long:{t:"Long term: up to 60 days",k:1.5,max:60}};
-function nextDays(n,prev){const p=PACE[meta.pace]||PACE.normal;if(n<3)return interval(n,prev);
-  const base=n===3?Math.max(1,prev*1.2):n===4?Math.max(2,prev*2):Math.max(4,prev*3);return Math.min(p.max,base*p.k)}
-const metaSave=()=>{if(db)store().put(meta,"meta")};
+/* ---------- sync through a private GitHub repository ---------- */
+let cfg=null,syncing=false,again=false,status="";
+try{cfg=JSON.parse(localStorage.getItem("recall-sync"))}catch(e){}
+const b64=s=>{const b=new TextEncoder().encode(s);let o="";for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(o)};
+const gh=(path,opt={},accept="application/vnd.github+json")=>fetch("https://api.github.com/repos/"+cfg.repo+path,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+cfg.token,Accept:accept}});
+// Newest change wins, card by card. Deletions are remembered so they don't come back.
+function merge(R){
+  for(const [id,t] of Object.entries(R.del||{}))D.del[id]=Math.max(D.del[id]||0,t);
+  for(const key of ["decks","cards"]){
+    const mine=new Map(D[key].map(x=>[x.id,x]));
+    for(const r of R[key]||[]){const l=mine.get(r.id);if(!l)D[key].push(r);else if((r.u||0)>(l.u||0))Object.assign(l,r)}
+    D[key]=D[key].filter(x=>!(x.id in D.del&&D.del[x.id]>=(x.u||0)));
+  }
+  for(const [k,v] of Object.entries(R.days||{})){const l=D.days[k]||{n:0,ms:0};D.days[k]={n:Math.max(l.n,v.n),ms:Math.max(l.ms,v.ms)}}
+}
+async function sync(tries=0){
+  if(!cfg)return;if(syncing){again=true;return}
+  syncing=true;
+  try{
+    let sha,remote=null;
+    const info=await gh("/contents/data.json",{},"application/vnd.github.object+json");
+    if(info.status===200){sha=(await info.json()).sha;const raw=await gh("/contents/data.json",{},"application/vnd.github.raw+json");if(!raw.ok)throw new Error("download failed ("+raw.status+")");remote=await raw.json()}
+    else if(info.status!==404)throw new Error(info.status===401?"the token is wrong or expired":"GitHub answered "+info.status);
+    const before=remote?JSON.stringify(remote):"";
+    if(remote){merge(remote);persist()}
+    const now=JSON.stringify(D);
+    if(now!==before){
+      const put=await gh("/contents/data.json",{method:"PUT",body:JSON.stringify({message:"Sync flashcards",content:b64(now),sha})});
+      if((put.status===409||put.status===422)&&tries<2){syncing=false;return sync(tries+1)}
+      if(!put.ok)throw new Error(put.status===403||put.status===404?"the token may not write to this repository":"upload failed ("+put.status+")");
+    }
+    status="Synced at "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    if(view[0]==="home"&&!dlg.open)home();
+  }catch(e){status="Not synced: "+e.message}
+  syncing=false;const s=$("#st");if(s)s.textContent=status;
+  if(again){again=false;return sync()}
+}
+document.addEventListener("visibilitychange",()=>{sync()});
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const rich=s=>esc(s).replace(/&lt;(\/?su[bp])&gt;/g,"<$1>").replace(/\n/g,"<br>");
+const el=(h,c="card")=>{const e=document.createElement("div");e.className=c;e.innerHTML=h;return e};
+const btn=(t,f,c="")=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.className=c;b.onclick=f;return b};
 const today=(d=new Date())=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-const log=()=>meta.days[today()]||(meta.days[today()]={n:0,ms:0});
-function streak(){const d=new Date();if(!meta.days[today(d)])d.setDate(d.getDate()-1);let n=0;while(meta.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
-const sub=c=>c.subject||"Business Mathematics";
+function streak(){const d=new Date();if(!D.days[today(d)])d.setDate(d.getDate()-1);let n=0;while(D.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function renderBlock(b){
+  const e=document.createElement("div");
+  if(b.t==="text"){e.innerHTML=rich(b.v);if(window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}
+  else if(b.t==="eq"){if(window.katex)katex.render(b.v,e,{displayMode:true,throwOnError:false});else e.textContent=b.v}
+  else if(b.t==="img"&&String(b.v).startsWith("data:image/"))e.innerHTML=`<img src="${esc(b.v)}" alt="card image">`;
+  else if(b.t==="code")e.innerHTML=`<pre>${esc(b.v)}</pre>`;
+  else if(b.t==="link"&&/^https?:\/\//i.test(b.v))e.innerHTML=`<a href="${esc(b.v)}" target="_blank" rel="noopener">${esc(b.l||b.v)}</a>`;
+  return e;
+}
+const filled=side=>side.some(b=>String(b.v||"").trim());
+const complete=c=>filled(c.f)&&filled(c.b);
+const inDeck=id=>D.cards.filter(c=>c.d===id&&complete(c));
 const isDue=c=>!c.due||c.due<=Date.now();
 const counts=l=>[0,1,2,3,4,5].map(r=>l.filter(c=>(c.rating||0)===r).length);
-const mastery=l=>l.length?Math.round(l.reduce((a,c)=>a+(c.rating||0),0)/(5*l.length)*100):0;
-function pie(l){
-  const n=counts(l),tot=l.length||1;let at=25;
-  const seg=n.map((v,i)=>{if(!v)return"";const len=v/tot*100,s=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--r${i})" stroke-width="6" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="${at}"/>`;at-=len;return s}).join("");
-  return `<svg class="pie" viewBox="0 0 42 42" role="img" aria-label="Mastery ${mastery(l)}%">${seg}<text x="21" y="21" text-anchor="middle" font-size="8" font-weight="700">${mastery(l)}%</text><text x="21" y="26" text-anchor="middle" font-size="3">mastery</text></svg>`;
+// New and "not at all" count 0%, "perfectly" counts 100%
+const mastery=l=>l.length?Math.round(l.reduce((a,c)=>a+Math.max(0,(c.rating||0)-1),0)/(4*l.length)*100):0;
+function pie(l,small){
+  let at=25;const seg=counts(l).map((v,i)=>{if(!v)return"";const len=v/l.length*100,s=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--r${i})" stroke-width="6" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="${at}"/>`;at-=len;return s}).join("");
+  return `<svg class="pie${small?" sm":""}" viewBox="0 0 42 42" role="img" aria-label="Mastery ${mastery(l)}%"><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--r0)" stroke-width="6"/>${seg}<text x="21" y="${small?24:21}" text-anchor="middle" font-size="${small?9:8}" font-weight="700">${mastery(l)}%</text>${small?"":'<text x="21" y="26" text-anchor="middle" font-size="3">mastery</text>'}</svg>`;
 }
 const legend=l=>`<div class="leg mut">${counts(l).map((v,i)=>`<span><i style="background:var(--r${i})"></i>${i?i+" · ":""}${NAMES[i]}: ${v}</span>`).join("")}</div>`;
-const bar=l=>`<div class="bar">${counts(l).map((v,i)=>v?`<span style="width:${v/l.length*100}%;background:var(--r${i})"></span>`:"").join("")}</div>`;
-const el=(h,c="card")=>{const e=document.createElement("div");e.className=c;e.innerHTML=h;return e};
-const on=(e,sel,f)=>e.querySelector(sel).onclick=f;
-let keys={};
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,button")&&e.key===" ")return;if(e.target.closest("input,textarea"))return;const f=keys[e.key];if(f){e.preventDefault();f()}});
-function screen(title){keys={};m.innerHTML=title?`<h1>${esc(title)}</h1>`:"";scrollTo(0,0)}
-function home(){
-  screen("Recall");
-  if(!db)m.append(el("This browser is blocking storage, so progress will be lost when you close the page."));
-  const t=meta.days[today()]||{n:0,ms:0},due=cards.filter(isDue).length;
-  const h=el(`${pie(cards)}<div class="stats"><span><b>${streak()}</b><span class="mut">day streak</span></span><span><b>${t.n}</b><span class="mut">reviews today</span></span><span><b>${Math.round(t.ms/MIN)}m</b><span class="mut">studied today</span></span><span><b>${due}</b><span class="mut">cards to study</span></span></div>${legend(cards)}<button class="main" style="width:100%">Study everything</button>`,"card hero");
-  on(h,".main",()=>start(cards,"Everything"));m.append(h);
-  [...new Set(cards.map(sub))].forEach(s=>{
-    m.append(el(esc(s),"mut"));const g=el("","grid");g.style.margin="6px 0 18px";
-    [...new Set(cards.filter(c=>sub(c)===s).map(c=>c.deck))].forEach(d=>{
-      const f=()=>cards.filter(c=>sub(c)===s&&c.deck===d),l=f();
-      const e=el(`<b>${esc(d)}</b><div class="mut">${l.length} cards · ${l.filter(isDue).length} to study · ${mastery(l)}%</div>${bar(l)}<div class="row"><button class="main">Study</button><button>Cards</button></div>`);
-      const [a,b]=e.querySelectorAll("button");a.onclick=()=>start(f(),d);b.onclick=()=>list(s,d);g.append(e)});
-    m.append(g)});
+function screen(v,title){view=v;keys={};m.innerHTML=title?`<h1>${esc(title)}</h1>`:"";scrollTo(0,0)}
+function close(){dlg.close()}
+function modal(title,...nodes){dlg.innerHTML=`<h2>${esc(title)}</h2>`;dlg.append(...nodes);if(!dlg.open)dlg.showModal()}
+function ask(title,value,done){
+  const i=document.createElement("input");i.type="text";i.value=value;i.style.margin="14px 0";
+  const ok=()=>{if(i.value.trim()){close();done(i.value.trim())}};i.onkeydown=e=>{if(e.key==="Enter")ok()};
+  const r=el("","row");r.append(btn("Save",ok,"main"),btn("Cancel",close));modal(title,i,r);i.focus();
 }
-// A round is 10 reviews, then a checkpoint
-function start(pool,title,extra){study({pool,title,extra,done:0,t:Date.now(),last:null})}
+function confirmDelete(what,done){const r=el("","row");r.style.marginTop="16px";r.append(btn("Delete",()=>{close();done()},"danger"),btn("Cancel",close));modal(`Delete ${what}?`,el("This cannot be undone.","mut"),r)}
+function dropDeck(d){D.cards.filter(c=>c.d===d.id).forEach(c=>D.del[c.id]=Date.now());D.del[d.id]=Date.now();D.cards=D.cards.filter(c=>c.d!==d.id);D.decks=D.decks.filter(x=>x!==d)}
+
+/* ---------- new deck window ---------- */
+function newDeck(){
+  let bulk=false,cls="",name="";
+  const step1=()=>{const a=btn("Make cards one by one",()=>{bulk=false;step2()},"choice"),b=btn("Add many at once",()=>{bulk=true;step2()},"choice");modal("How do you want to add cards?",a,b,btn("Cancel",close))};
+  const step2=()=>{
+    const i=document.createElement("input");i.type="text";i.placeholder="Or type a new class name";i.value=cls;i.style.margin="10px 0";
+    const list=el("","");[...new Set(D.decks.map(d=>d.cls))].forEach(c=>list.append(btn(c,()=>{cls=c;step3()},"choice")));
+    const next=()=>{if(i.value.trim()){cls=i.value.trim();step3()}};i.onkeydown=e=>{if(e.key==="Enter")next()};
+    const r=el("","row");r.append(btn("Next",next,"main"),btn("Back",step1));modal("Choose the class",list,i,r)};
+  const step3=()=>{
+    const i=document.createElement("input");i.type="text";i.placeholder="For example: Chapter 1";i.value=name;i.style.margin="14px 0";
+    const next=()=>{name=i.value.trim();if(!name)return;bulk?step4():create([])};i.onkeydown=e=>{if(e.key==="Enter")next()};
+    const r=el("","row");r.append(btn(bulk?"Next":"Create deck",next,"main"),btn("Back",step2));modal("Name your deck",el(`Class: ${esc(cls)}`,"mut"),i,r);i.focus()};
+  const step4=()=>{
+    const t=document.createElement("textarea");t.rows=8;t.placeholder="front ; back\nfront ; back";t.style.margin="12px 0";
+    const msg=el("One card per line, with ; between front and back.","mut");
+    const r=el("","row");r.append(btn("Create deck",()=>{const rows=t.value.split("\n").map(x=>/^(.+?)[\t;](.+)$/.exec(x)).filter(Boolean);
+      if(!rows.length){msg.textContent="No cards found. Put ; between front and back.";return}create(rows)},"main"),btn("Back",step3));modal("Paste your cards",msg,t,r)};
+  const create=rows=>{
+    const now=Date.now(),d=deckFor(cls,name,now);delete D.del[d.id];d.u=now;
+    rows.forEach(r=>D.cards.push({id:uid(),d:d.id,f:[{t:"text",v:r[1].trim()}],b:[{t:"text",v:r[2].trim()}],rating:0,days:0,due:0,u:now}));
+    if(!rows.length&&!D.cards.some(c=>c.d===d.id))D.cards.push(blank(d.id));
+    close();save();editor(d.id)};
+  step1();
+}
+
+/* ---------- home ---------- */
+function home(){
+  screen(["home"],"Recall");
+  if(!db)m.append(el("This browser is blocking storage, so progress will be lost when you close the page."));
+  const ids=new Set(D.decks.map(d=>d.id)),all=D.cards.filter(c=>complete(c)&&ids.has(c.d)),t=D.days[today()]||{n:0,ms:0};
+  const h=el(`${pie(all)}<div class="stats"><span><b>${streak()}</b><span class="mut">day streak</span></span><span><b>${t.n}</b><span class="mut">reviews today</span></span><span><b>${Math.round(t.ms/MIN)}m</b><span class="mut">studied today</span></span><span><b>${all.filter(isDue).length}</b><span class="mut">cards to study</span></span></div>${legend(all)}`,"card hero");
+  h.append(btn("Study everything",()=>start(all,"Everything"),"main"));m.append(h);
+  if(!D.decks.length)m.append(el('No decks yet. Press "+ New deck".'));
+  [...new Set(D.decks.map(d=>d.cls))].sort().forEach(cls=>{
+    const decks=D.decks.filter(d=>d.cls===cls).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+    const l=all.filter(c=>decks.some(d=>d.id===c.d));
+    const head=el(`${pie(l,true)}<div class="grow"><h2>${esc(cls)}</h2><div class="mut">${decks.length} decks · ${l.length} cards</div></div>`,"row");
+    const acts=el("","row");acts.style.flexBasis="100%";head.append(acts);
+    acts.append(btn("Study class",()=>start(l,cls)),btn("Rename",()=>ask("Rename class",cls,n=>{decks.forEach(d=>{d.cls=n;d.u=Date.now()});save();home()})),
+      btn("Delete",()=>confirmDelete(`the class "${cls}" and all its decks`,()=>{decks.forEach(dropDeck);save();home()}),"danger"));
+    const g=el("","grid");
+    decks.forEach(d=>{const x=inDeck(d.id),e=el(`<div class="row">${pie(x,true)}<div class="grow"><b>${esc(d.name)}</b><div class="mut">${x.length} cards · ${x.filter(isDue).length} to study</div></div></div>`);
+      const r=el("","row");r.style.marginTop="12px";r.append(btn("Study",()=>start(inDeck(d.id),d.name),"main"),btn("Open",()=>editor(d.id)));e.append(r);g.append(e)});
+    m.append(head,g);
+  });
+}
+
+/* ---------- deck editor ---------- */
+const blank=d=>({id:uid(),d,f:[{t:"text",v:""}],b:[{t:"text",v:""}],rating:0,days:0,due:0,u:Date.now()});
+const touch=c=>{c.u=Date.now();save()};
+function shrink(file){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),cv=document.createElement("canvas");cv.width=i.width*k;cv.height=i.height*k;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL("image/jpeg",.8))};i.onerror=rej;i.src=u})}
+function blockEditor(c,side,b,redraw){
+  const w=el("","block");
+  const field=(tag,type,value,ph,set)=>{const i=document.createElement(tag);if(type)i.type=type;if(tag==="textarea")i.rows=2;i.value=value||"";i.placeholder=ph;i.oninput=()=>{set(i.value);touch(c)};w.append(i)};
+  if(b.t==="text")field("textarea",null,b.v,"Type here",v=>b.v=v);
+  else if(b.t==="code"){field("textarea",null,b.v,"Paste code here",v=>b.v=v);w.firstChild.style.fontFamily="monospace"}
+  else if(b.t==="link"){field("input","url",b.v,"https://…",v=>b.v=v);field("input","text",b.l,"Name of the link (optional)",v=>b.l=v)}
+  else if(b.t==="img")w.append(renderBlock(b));
+  else if(b.t==="eq"){
+    if(!window.MathfieldElement){field("textarea",null,b.v,"Equation editor is still loading",v=>b.v=v)}
+    else{
+      const mf=document.createElement("math-field");mf.value=b.v||"";mf.setAttribute("aria-label","Equation");
+      mf.addEventListener("input",()=>{b.v=mf.getValue("latex-expanded");touch(c)});
+      const r=el("","row");r.style.marginTop="6px";
+      [["a/b","\\frac{#@}{#?}"],["xⁿ","#@^{#?}"],["xₙ","#@_{#?}"],["√","\\sqrt{#?}"],["Σ","\\sum_{#?}^{#?}"]].forEach(([t,code])=>{const k=btn(t,()=>{mf.focus();mf.insert(code)});k.onpointerdown=e=>e.preventDefault();r.append(k)});
+      w.append(el("Type the maths here: / makes a fraction, ^ a power","mut"),mf,r);
+    }
+  }
+  const x=btn("✕",()=>{side.splice(side.indexOf(b),1);touch(c);redraw()},"x");x.setAttribute("aria-label","Remove");w.append(x);
+  return w;
+}
+function sideEditor(c,key,label){
+  const box=el("","side");
+  const draw=()=>{
+    box.innerHTML=`<b>${label}</b>`;const side=c[key];
+    side.forEach(b=>box.append(blockEditor(c,side,b,draw)));
+    box.append(btn("+",()=>{
+      const add=t=>{close();side.push({t,v:""});touch(c);draw();const f=[...box.querySelectorAll("textarea,input,math-field")].pop();if(f)setTimeout(()=>f.focus(),200)};
+      const file=document.createElement("input");file.type="file";file.accept="image/*";file.hidden=true;
+      file.onchange=async()=>{if(!file.files[0])return;try{const v=await shrink(file.files[0]);side.push({t:"img",v});touch(c);close();draw()}catch(e){modal("That image could not be read",btn("OK",close))}};
+      modal(`Add to the ${label.toLowerCase()}`,btn("Text",()=>add("text"),"choice"),btn("Equation",()=>add("eq"),"choice"),btn("Image",()=>file.click(),"choice"),btn("Code",()=>add("code"),"choice"),btn("Link",()=>add("link"),"choice"),file,btn("Cancel",close));
+    },"add"));
+    box.lastChild.setAttribute("aria-label",`Add to ${label.toLowerCase()}`);
+  };
+  draw();return box;
+}
+function editor(id){
+  const d=D.decks.find(x=>x.id===id);if(!d)return home();
+  screen(["editor",id],d.name);
+  const top=el("","row");top.style.marginBottom="14px";
+  top.append(el(esc(d.cls),"mut grow"),btn("Study",()=>start(inDeck(id),d.name),"main"),
+    btn("Rename",()=>ask("Rename deck",d.name,n=>{d.name=n;d.u=Date.now();save();editor(id)})),
+    btn("Delete deck",()=>confirmDelete(`the deck "${d.name}"`,()=>{dropDeck(d);save();home()}),"danger"));
+  m.append(top);
+  const list=el("","");m.append(list);
+  const one=(c,n)=>{const e=el("");const head=el(`<b class="grow">Card ${n}</b>`,"row");head.style.marginBottom="8px";
+    head.append(btn("Delete",()=>confirmDelete("this card",()=>{D.del[c.id]=Date.now();D.cards=D.cards.filter(x=>x!==c);save();editor(id)}),"danger"));
+    const s=el("","sides");s.append(sideEditor(c,"f","Front"),sideEditor(c,"b","Back"));e.append(head,s);return e};
+  const cs=D.cards.filter(c=>c.d===id);cs.forEach((c,i)=>list.append(one(c,i+1)));
+  m.append(btn("+ Add card",()=>{const c=blank(id);D.cards.push(c);save();const e=one(c,D.cards.filter(x=>x.d===id).length);list.append(e);e.scrollIntoView({behavior:"smooth"})},"main"));
+}
+
+/* ---------- study ---------- */
+function nextDays(n,prev){
+  if(n===1)return MIN/DAY;if(n===2)return 10*MIN/DAY;
+  const p=PACE[D.pace]||PACE.normal,base=n===3?Math.max(1,prev*1.2):n===4?Math.max(2,prev*2):Math.max(4,prev*3);return Math.min(p.max,base*p.k);
+}
+function start(pool,title,extra){
+  if(!pool.length){modal("No cards to study yet",el("Fill in the front and back of at least one card.","mut"),btn("OK",close));return}
+  study({pool,title,extra,done:0,t:Date.now(),last:null});
+}
 function study(S){
-  let q=S.pool.filter(c=>cards.includes(c)&&(S.extra||isDue(c)));
+  let q=S.pool.filter(c=>D.cards.includes(c)&&(S.extra||isDue(c)));
   if(q.length>1)q=q.filter(c=>c.id!==S.last);
   q.sort((a,b)=>(a.rating||2.5)-(b.rating||2.5)||(a.due||0)-(b.due||0));
   if(!q.length||S.done===10)return checkpoint(S,!q.length);
-  const c=q[0],shown=Date.now();
-  screen();
-  const top=el(`<button>← Exit</button><span class="mut">${esc(S.title)} · card ${S.done+1} of this round</span>`,"row");on(top,"button",home);
-  const front=el(`${show(c.front)}${safeImg(c.fimg)}`,"card face q");
-  front.style.borderTop=`6px solid var(--r${c.rating||0})`;
-  const area=el(`<button class="main" style="width:100%">Show answer (space)</button>`,"");
-  m.append(top,front,area);math(front);
+  const c=q[0],shown=Date.now();screen(["study"]);
+  const top=el("","row");top.append(btn("← Exit",home),el(`${esc(S.title)} · card ${S.done+1} of this round`,"mut"));
+  const face=(side,cls)=>{const f=el("",cls);side.filter(b=>String(b.v||"").trim()).forEach(b=>f.append(renderBlock(b)));return f};
+  const front=face(c.f,"card face q");front.style.borderTop=`6px solid var(--r${c.rating||0})`;
+  const area=el("","");
   const reveal=()=>{
-    const back=el(`${show(c.back)}${safeImg(c.bimg)}`,"card face");
-    const r=el([1,2,3,4,5].map(n=>`<button style="background:var(--r${n})">${n}<small>${NAMES[n]}</small></button>`).join(""),"rate");
-    area.innerHTML="";area.append(back,el("How well did you know this?","mut"),r);math(back);keys={};
-    r.querySelectorAll("button").forEach((b,i)=>{const f=()=>{keys={};const days=nextDays(i+1,c.days||0);c.rating=i+1;c.days=days;c.due=Date.now()+days*DAY;
-      const d=log();d.n++;d.ms+=Math.min(Date.now()-shown,2*MIN);save();metaSave();S.done++;S.last=c.id;study(S)};b.onclick=f;keys[i+1]=f});
+    keys={};const back=face(c.b,"card face"),r=el("","rate");
+    [1,2,3,4,5].forEach(n=>{const rate=()=>{keys={};const days=nextDays(n,c.days||0);Object.assign(c,{rating:n,days,due:Date.now()+days*DAY,u:Date.now()});
+        const d=D.days[today()]||(D.days[today()]={n:0,ms:0});d.n++;d.ms+=Math.min(Date.now()-shown,2*MIN);save();S.done++;S.last=c.id;study(S)};
+      const b=btn("",rate);b.innerHTML=`${n}<small>${NAMES[n]}</small>`;b.style.background=`var(--r${n})`;r.append(b);keys[n]=rate});
+    area.innerHTML="";area.append(back,el("How well did you know this?","mut"),r);
   };
-  on(area,"button",reveal);keys[" "]=reveal;
+  const show=btn("Show answer",reveal,"main");show.style.width="100%";area.append(show);keys[" "]=reveal;
+  m.append(top,front,area);
 }
 function checkpoint(S,finished){
-  screen(finished?"You're caught up":"Checkpoint");
-  const l=S.pool.filter(c=>cards.includes(c)),secs=Math.round((Date.now()-S.t)/1000);
+  screen(["check"],finished?"You're caught up":"Checkpoint");
+  const l=S.pool.filter(c=>D.cards.includes(c)),secs=Math.round((Date.now()-S.t)/1000);
   const e=el(`${pie(l)}<div class="stats"><span><b>${S.done}</b><span class="mut">reviews this round</span></span><span><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")}</b><span class="mut">round time</span></span><span><b>${l.filter(c=>!c.rating).length}</b><span class="mut">new cards left</span></span><span><b>${l.filter(isDue).length}</b><span class="mut">still to study</span></span></div>${legend(l)}`,"card hero");
-  const r=el(`<button class="main">${finished?"Practise anyway":"Next round"}</button><button>Done</button>`,"row");
-  const [a,b]=r.querySelectorAll("button");a.onclick=()=>start(S.pool,S.title,finished||S.extra);b.onclick=home;m.append(e,r);
+  const r=el("","row");r.append(btn(finished?"Practise anyway":"Next round",()=>start(S.pool,S.title,finished||S.extra),"main"),btn("Done",home));m.append(e,r);
 }
-function list(s,d){
-  screen(d);
-  const l=cards.filter(c=>sub(c)===s&&c.deck===d);
-  if(!l.length)return home();
-  const add=el(`<button class="main">+ Add card to this deck</button>`,"row");add.style.marginBottom="12px";on(add,"button",()=>form(null,s,d));m.append(add);
-  l.forEach(c=>{
-    const e=el(`<b>${show(c.front)}</b>${safeImg(c.fimg)}<div>${show(c.back)}</div>${safeImg(c.bimg)}<div class="row"><button>Edit</button><button>Delete</button></div>`);
-    const [ed,del]=e.querySelectorAll("button");ed.onclick=()=>form(c);
-    del.onclick=()=>{if(del.textContent==="Delete"){del.textContent="Click again to delete";return}cards=cards.filter(x=>x!==c);save();list(s,d)};
-    m.append(e);math(e)});
-}
-function shrink(file){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),cv=document.createElement("canvas");cv.width=i.width*k;cv.height=i.height*k;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.drawImage(i,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL("image/jpeg",.85))};i.onerror=rej;i.src=u})}
-let lastDeck="",lastSub="";
-function form(c,s,d){
-  const n=c||{subject:s||lastSub||"Business Mathematics",deck:d||lastDeck,front:"",back:""};let fimg=n.fimg,bimg=n.bimg;
-  screen(c?"Edit card":"Add card");
-  m.append(el(`<label>Subject<input type="text" id="s" value="${esc(sub(n))}"></label><label>Deck<input type="text" id="d" value="${esc(n.deck)}"></label>
-  <label>Front<textarea id="f" rows="2">${esc(n.front)}</textarea></label><label class="mut">Front image <input type="file" id="fi" accept="image/*"></label><br><br>
-  <label>Back<textarea id="b" rows="4">${esc(n.back)}</textarea></label><label class="mut">Back image <input type="file" id="bi" accept="image/*"></label>
-  <p class="row" id="ins"></p><p class="mut">Math goes between $ signs; the buttons insert it for you. Write money as "EUR" or "USD".</p>
-  <div class="mut">Preview</div><div class="card face" id="p"></div><button class="main" id="ok">Save card</button>`));
-  let box=$("#b");$("#f").onfocus=$("#b").onfocus=e=>box=e.target;
-  const pv=()=>{const p=$("#p");p.innerHTML=show($("#f").value)+safeImg(fimg)+"<hr style='width:100%'>"+show($("#b").value)+safeImg(bimg);math(p)};
-  [["Fraction","$\\frac{a}{b}$"],["Power","$x^{2}$"],["Subscript","$x_{t}$"],["Root","$\\sqrt{x}$"],["Sum","$\\sum_{i=1}^{n} x_i$"]].forEach(([t,code])=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{box.setRangeText(code,box.selectionStart,box.selectionEnd,"end");box.focus();pv()};$("#ins").append(b)});
-  $("#f").oninput=$("#b").oninput=pv;pv();
-  $("#fi").onchange=async e=>{if(e.target.files[0]){fimg=await shrink(e.target.files[0]);pv()}};
-  $("#bi").onchange=async e=>{if(e.target.files[0]){bimg=await shrink(e.target.files[0]);pv()}};
-  $("#ok").onclick=()=>{
-    const v={subject:$("#s").value.trim()||"My subject",deck:$("#d").value.trim()||"My deck",front:$("#f").value,back:$("#b").value,fimg,bimg};
-    if(!(v.front||fimg)||!(v.back||bimg))return;
-    if(c)Object.assign(c,v);else cards.push({id:"u"+Date.now(),...v});
-    lastDeck=v.deck;lastSub=v.subject;save();c?list(v.subject,v.deck):form()};
-  if(!c){const b=el(`<b>Add many at once</b><div class="mut">One card per line: front ; back. They go into the subject and deck above.</div><textarea id="bulk" rows="5"></textarea><button id="bk">Add all</button> <span class="mut" id="msg"></span>`);m.append(b);
-    $("#bk").onclick=()=>{const rows=$("#bulk").value.split("\n").map(x=>x.match(/^(.+?)(?:\t|;)(.+)$/)).filter(Boolean);
-      rows.forEach((r,i)=>cards.push({id:`u${Date.now()}-${i}`,subject:$("#s").value.trim()||"My subject",deck:$("#d").value.trim()||"My deck",front:r[1].trim(),back:r[2].trim()}));
-      if(rows.length){save();$("#bulk").value=""}$("#msg").textContent=rows.length+" cards added"}}
-}
+
+/* ---------- settings ---------- */
 function settings(){
-  screen("Settings");
-  const p=el("<h2 style='margin-top:0'>How fast cards return</h2>");
-  Object.entries(PACE).forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v.t;b.className=meta.pace===k?"main":"";b.style.cssText="display:block;width:100%;margin:6px 0;text-align:left";b.onclick=()=>{meta.pace=k;metaSave();settings()};p.append(b)});
-  const bk=el(`<h2 style="margin-top:0">Backup</h2><div class="row"><button>Back up</button><label class="mut">Restore: <input type="file" accept=".json"></label></div><p class="mut">Restoring replaces the cards on this device.</p>`);
-  on(bk,"button",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(cards)],{type:"application/json"}));a.download="flashcards-backup.json";a.click()});
-  bk.querySelector("input").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x)||!x.every(c=>c&&c.id&&c.deck))throw 0;cards=x;save();home()}catch(err){bk.append(el("That file is not a flashcard backup.","mut"))}};
-  const u=el(`<button>Reload latest version</button>`);on(u,"button",()=>location.replace(location.pathname+"?v="+Date.now()));
-  m.append(p,bk,u);
+  screen(["settings"],"Settings");
+  const s=el("<h2>Sync Mac and phone</h2>");
+  if(cfg){s.append(el(`Connected to ${esc(cfg.repo)}`,"mut"));const st=el(esc(status),"mut");st.id="st";const r=el("","row");r.append(btn("Sync now",()=>sync(),"main"),btn("Disconnect",()=>{cfg=null;try{localStorage.removeItem("recall-sync")}catch(e){}settings()}));s.append(st,r)}
+  else{
+    s.append(el("Use a PRIVATE GitHub repository for your data, and a token that can only reach that repository. Enter the same two things on each device.","mut"));
+    const repo=document.createElement("input");repo.type="text";repo.placeholder="yourname/flashcards-data";repo.autocapitalize="off";
+    const tok=document.createElement("input");tok.type="password";tok.placeholder="Token (starts with github_pat_)";
+    const msg=el("","mut");repo.style.margin=tok.style.margin="8px 0 0";
+    const b=btn("Connect",async()=>{
+      cfg={repo:repo.value.trim().replace(/^https:\/\/github\.com\//,"").replace(/\/$/,""),token:tok.value.trim()};msg.textContent="Checking…";
+      try{const r=await gh("");if(!r.ok)throw new Error("Repository not found, or the token cannot open it.");if(!(await r.json()).private)throw new Error("That repository is public. Use a private one.");
+        localStorage.setItem("recall-sync",JSON.stringify(cfg));settings();sync()}
+      catch(e){cfg=null;msg.textContent=e.message}},"main");b.style.marginTop="10px";
+    s.append(repo,tok,b,msg);
+  }
+  const p=el("<h2>How fast cards return</h2>");
+  Object.entries(PACE).forEach(([k,v])=>{const b=btn(v.t,()=>{D.pace=k;save();settings()},D.pace===k?"main":"");b.style.cssText="display:block;width:100%;margin:8px 0;text-align:left";p.append(b)});
+  const bk=el("<h2>Backup file</h2>"),r=el("","row");const file=document.createElement("input");file.type="file";file.accept=".json";const note=el("Restore adds the cards from the file; newer changes are kept.","mut");
+  file.onchange=async()=>{try{const x=JSON.parse(await file.files[0].text());
+      if(Array.isArray(x)&&x.every(c=>c&&c.id&&c.deck))convert(x);else if(x&&Array.isArray(x.cards)&&Array.isArray(x.decks)){[...x.decks,...x.cards].forEach(i=>{if(i.id in D.del){delete D.del[i.id];i.u=Date.now()}});merge(x)}else throw 0;
+      save();home()}catch(e){note.textContent="That file is not a flashcard backup."}};
+  r.append(btn("Back up",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="flashcards-backup.json";a.click()}),file);bk.append(r,note);
+  m.append(s,p,bk,btn("Reload latest version",()=>location.replace(location.pathname+"?v="+Date.now())));
 }
-$("#hb").onclick=home;$("#ab").onclick=()=>form();$("#sb").onclick=settings;
-open_().then(x=>{cards=x||SEED.map(c=>({...c}));if(!x)save();
-  const go=v=>{if(v)meta=v;home()};if(!db)return go();const g=store().get("meta");g.onsuccess=()=>go(g.result);g.onerror=()=>go()});
+
+document.addEventListener("keydown",e=>{if(dlg.open||e.target.closest("input,textarea,math-field")||(e.target.closest("button")&&e.key===" "))return;const f=keys[e.key];if(f){e.preventDefault();f()}});
+$("#hb").onclick=home;$("#nb").onclick=newDeck;$("#sb").onclick=settings;
+window.addEventListener("DOMContentLoaded",()=>load().then(()=>{home();sync()}));
 </script>
 </body>
 </html>
